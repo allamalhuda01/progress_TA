@@ -1,0 +1,6 @@
+<script setup>
+import { ref } from 'vue'; import { useRouter } from 'vue-router'; import { useAppStore } from '../stores/app'
+const store=useAppStore(),router=useRouter(),form=ref({nama:'',email:'',password:''}),error=ref('')
+function submit(){if(form.value.password.length<6){error.value='Password minimal 6 karakter.';return}try{store.register(form.value);router.push('/login')}catch(e){error.value=e.message}}
+</script>
+<template><div class="auth-page"><div class="auth-aside"><h1>Find your<br><em>next space.</em></h1><p>Daftar sebagai mahasiswa untuk mulai memesan ruang kampus.</p></div><div class="auth-card"><div class="mobile-brand"><span class="brand-mark">B</span>bookspace</div><p class="eyebrow">REGISTRASI MAHASISWA</p><h2>Buat akun baru</h2><form @submit.prevent="submit"><label>Nama lengkap<input v-model="form.nama" required></label><label>Email kampus<input v-model="form.email" type="email" required></label><label>Password<input v-model="form.password" type="password" required></label><p v-if="error" class="error">{{error}}</p><button class="button primary full">Buat akun →</button></form><p class="auth-foot">Sudah memiliki akun? <router-link to="/login">Kembali ke login</router-link></p></div></div></template>

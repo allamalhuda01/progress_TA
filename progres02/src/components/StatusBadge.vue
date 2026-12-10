@@ -1,0 +1,1 @@
+<script setup>defineProps({status:String});const labels={pending:'Menunggu',approved:'Disetujui',rejected:'Ditolak',cancelled:'Dibatalkan'}</script><template><span class="status" :class="status">{{labels[status]}}</span></template>
